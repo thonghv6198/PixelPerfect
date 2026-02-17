@@ -1,0 +1,37 @@
+{
+  "$schema": "https://dokploy.com/schemas/dokploy.json",
+  "name": "PixelPerfect",
+  "description": "Image optimization tool for social media",
+  "services": [
+    {
+      "name": "web",
+      "type": "application",
+      "port": 3000,
+      "healthCheckPath": "/",
+      "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile",
+        "target": "web-runner"
+      },
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": "3000"
+      }
+    },
+    {
+      "name": "api",
+      "type": "application",
+      "port": 3001,
+      "healthCheckPath": "/health",
+      "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile",
+        "target": "api-runner"
+      },
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": "3001"
+      }
+    }
+  ]
+}

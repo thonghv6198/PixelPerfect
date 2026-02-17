@@ -1,0 +1,24 @@
+{
+  "name": "pixelperfect",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Image optimization tool for social media - Perfect pixels for Facebook, Instagram, Threads",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:api": "npm run dev -w apps/api",
+    "build": "npm run build -w apps/web && npm run build -w apps/api",
+    "start": "npm run start -w apps/api",
+    "lint": "npm run lint -ws"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  },
+  "author": "",
+  "license": "MIT"
+}
